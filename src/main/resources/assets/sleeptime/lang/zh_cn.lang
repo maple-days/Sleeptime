@@ -1,0 +1,13 @@
+sleeptime.message.remind=§e[Sleeptime] §7现实时间已经：§f%s§7。睡个好觉，明天再来吧！
+sleeptime.on=开启
+sleeptime.off=关闭
+sleeptime.cmd.usage=/sleeptime <status|on|off|time HH:MM|repeat on|off|interval N|test|reset>
+sleeptime.cmd.status=§e[Sleeptime] §7提醒：%s §7时刻：§f%s §7现在：§f%s §7重复：§f%s
+sleeptime.cmd.status.repeat=每 %s 分钟
+sleeptime.cmd.status.once=每天一次
+sleeptime.cmd.enabled=§a[Sleeptime] 提醒已%s
+sleeptime.cmd.time=§a[Sleeptime] 提醒时刻改为 %s
+sleeptime.cmd.badtime=§c时间格式应为 HH:MM（00:00–23:59）
+sleeptime.cmd.repeat=§a[Sleeptime] 重复提醒：%s
+sleeptime.cmd.interval=§a[Sleeptime] 重复间隔改为 %s 分钟
+sleeptime.cmd.reset=§a[Sleeptime] 已重置今日的提醒状态

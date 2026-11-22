@@ -1,0 +1,13 @@
+sleeptime.message.remind=§e[Sleeptime] §7It is already §f%s§7. Get some sleep, see you tomorrow!
+sleeptime.on=on
+sleeptime.off=off
+sleeptime.cmd.usage=/sleeptime <status|on|off|time HH:MM|repeat on|off|interval N|test|reset>
+sleeptime.cmd.status=§e[Sleeptime] §7enabled: %s §7time: §f%s §7now: §f%s §7repeat: §f%s
+sleeptime.cmd.status.repeat=every %s min
+sleeptime.cmd.status.once=once a day
+sleeptime.cmd.enabled=§a[Sleeptime] reminder turned %s
+sleeptime.cmd.time=§a[Sleeptime] reminder time set to %s
+sleeptime.cmd.badtime=§cExpected HH:MM (00:00-23:59)
+sleeptime.cmd.repeat=§a[Sleeptime] repeat: %s
+sleeptime.cmd.interval=§a[Sleeptime] repeat interval set to %s minutes
+sleeptime.cmd.reset=§a[Sleeptime] today's reminder state cleared
