@@ -22,6 +22,14 @@ public final class SleeptimeConfig {
 
     public static int targetMinutes = 23 * 60 + 30;
 
+    /**
+     * 夜间窗口的结束时刻（分钟）。目标时刻在晚间时，只有"跨过午夜到这个时刻之前"
+     * 才算作前一天的延续；超过它就正常等到下一个 23:30。
+     * 默认 06:00 —— 之前写成 12:00，导致第二天整个上午都会重复提醒。
+     */
+    public static int nightEndHour = 6;
+    public static int nightEndMinutes = 6 * 60;
+
     private SleeptimeConfig() {
     }
 
@@ -43,6 +51,10 @@ public final class SleeptimeConfig {
         showInLog = cfg.getBoolean("showInLog", "message", false, "是否在游戏日志里记录提醒");
 
         targetMinutes = parseTime(timeText, 23 * 60 + 30);
+        nightEndHour = cfg.getInt("nightEndHour", "general", 6, 0, 12,
+                "夜间窗口结束小时（0-12）；只在目标时刻晚于 20:00 时生效。"
+                        + "例如 6 = 次日 6 点后不再重复提醒");
+        nightEndMinutes = nightEndHour * 60;
 
         if (cfg.hasChanged()) {
             cfg.save();

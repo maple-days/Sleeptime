@@ -72,12 +72,14 @@ public final class ClientTickHandler {
     private static LocalDate resolveCycle(LocalDate today, int nowMinutes) {
         int target = SleeptimeConfig.targetMinutes;
         if (nowMinutes >= target) {
-            return today;
+            return today;                        // 已经过了今天的提醒时刻
         }
-        if (target >= 20 * 60 && nowMinutes < 12 * 60) {
+        // 跨午夜：只有"晚间目标 + 现在还在夜间窗口（默认 00:00–06:00）"才算昨天的延续。
+        // 之前写死 12:00，导致整个上午都被当成"昨晚那次提醒的重复"。
+        if (target >= 20 * 60 && nowMinutes < SleeptimeConfig.nightEndMinutes) {
             return today.minusDays(1);
         }
-        return null;
+        return null;                             // 白天：不提醒
     }
 
     private static void remind(Minecraft mc) {
